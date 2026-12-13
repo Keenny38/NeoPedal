@@ -78,6 +78,7 @@ SHORTCUTS_GENERAL = generate_shortcut_setting(
         "director_hide_graphics",
         "director_next_layout",
         "race_calculator_toggle",
+        "pit_menu_set_refill",
         "pace_notes_playback",
         "cycle_deltabest_source",
         "black_box_next_incident",

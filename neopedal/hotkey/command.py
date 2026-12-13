@@ -247,6 +247,50 @@ def hotkey_race_calculator_toggle():
         backend.setGameData(not backend.game_data)
 
 
+_pit_menu_busy = threading.Lock()  # one pit menu write at a time (key held, pressed again meanwhile)
+
+
+def hotkey_pit_menu_set_refill():
+    """Command - LMU pit menu refill set to the absolute refill of the Fuel (or Virtual Energy) calculator, rounded up"""
+    from math import ceil
+
+    from .. import overlay_messages
+    from ..const_api import API_LMU_NAME, API_LMULEGACY_NAME
+    from ..i18n import tr
+    from ..module_info import minfo
+
+    if api.name not in (API_LMU_NAME, API_LMULEGACY_NAME) or not api.read.state.active():
+        overlay_messages.post("Pit menu", tr("No refill in the game pit menu (LMU, in a session)"), "warning")
+        return
+    fuel = ceil(minfo.fuel.neededAbsolute - 1e-6)  # liters in tank after the stop
+    energy = ceil(minfo.energy.neededAbsolute - 1e-6) if minfo.energy.available else 0  # %
+    if not _pit_menu_busy.acquire(blocking=False):
+        return
+    threading.Thread(target=_write_pit_refill, args=(fuel, energy), daemon=True, name="Pit menu").start()
+
+
+def _write_pit_refill(fuel: float, energy: float):
+    from .. import overlay_messages
+    from ..i18n import tr
+    from ..race_live_data import write_pit_menu
+
+    try:
+        state, refill = write_pit_menu(fuel, energy)
+    except Exception:  # never let the thread die silently
+        logger.exception("pit menu: refill not set")
+        state, refill = "offline", None
+    finally:
+        _pit_menu_busy.release()
+    if state == "set" and refill is not None:
+        overlay_messages.post("Pit menu", refill.text)
+    elif state == "refused":
+        overlay_messages.post("Pit menu", tr("The game refused the pit menu change"), "warning")
+    elif state == "missing":
+        overlay_messages.post("Pit menu", tr("No refill in the game pit menu (LMU, in a session)"), "warning")
+    else:
+        overlay_messages.post("Pit menu", tr("Game not answering: pit menu not set"), "warning")
+
+
 def director_step(offset: int):
     """Car on air: next (1) or previous (-1) by place; page closed: game camera on next or previous car"""
     director = open_director()
@@ -434,6 +478,7 @@ COMMANDS_GENERAL = (
     ("director_hide_graphics", hotkey_director_hide_graphics),
     ("director_next_layout", hotkey_director_next_layout),
     ("race_calculator_toggle", hotkey_race_calculator_toggle),
+    ("pit_menu_set_refill", hotkey_pit_menu_set_refill),
     ("pace_notes_playback", hotkey_pace_notes_playback),
     ("cycle_deltabest_source", hotkey_cycle_deltabest_source),
     ("black_box_next_incident", hotkey_black_box_next_incident),

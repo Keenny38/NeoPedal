@@ -919,6 +919,7 @@
             "overlay_lock": "Lock or unlock overlay.",
             "overlay_visibility": "Show or hide overlay.",
             "pace_notes_playback": "Enable or disable pace notes playback.",
+            "pit_menu_set_refill": "Set the refill of the LMU pit menu to the absolute refill of the Fuel calculator, or of the Virtual Energy calculator for a car using it (amount in the tank after the stop, whatever the widget shows), rounded up. Result shown by the Race Notifications widget (app messages). LMU REST API access must be enabled.",
             "quit_application": "Quit NeoPedal.",
             "race_calculator_toggle": "Turn the Race Calculator page on or off (page open): off, the page shows nothing and the game is not read (live laps, live race, team stints, garage values); inputs are kept.",
             "reload_preset": "Reload current preset.",
