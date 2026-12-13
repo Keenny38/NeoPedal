@@ -1353,6 +1353,9 @@ Use the next layout preset of the broadcast graphics: default, pre-race, race, p
     race_calculator_toggle
 Turn the Race Calculator page on or off (page open): off, the page shows nothing and the game is not read (live laps, live race, team stints, garage values); inputs are kept.
 
+    pit_menu_set_refill
+Set the refill of the LMU pit menu to the absolute refill of the Fuel calculator, or of the Virtual Energy calculator for a car using it (amount in the tank after the stop, whatever the widget shows), rounded up. Result shown by the Race Notifications widget (app messages). LMU REST API access must be enabled.
+
     pace_notes_playback
 Enable or disable pace notes playback.
 

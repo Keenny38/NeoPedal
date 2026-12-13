@@ -696,6 +696,7 @@ FULL = {
     "trace_steering_color": "Couleur : volant (tracé)",
     "black_box_next_incident": "Compteur ATH : incident suivant",
     "black_box_open_incident_folder": "Compteur ATH : ouvrir le dossier des incidents",
+    "pit_menu_set_refill": "Menu des stands : régler le remplissage du calculateur",
     "enable_incident_replay": "Activer le rejeu de l'incident",
     "incident_replay": "Rejeu de l'incident",
     "show_previous_incident_trace": "Afficher la trace de l'incident précédent",

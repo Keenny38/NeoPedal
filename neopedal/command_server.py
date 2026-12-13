@@ -114,7 +114,7 @@ MIN_TOKEN_LENGTH = 16  # shorter access token in config replaced by a generated 
 # preset loaded (preset_1..10 shortcuts too, see token_required)
 TOKEN_REQUIRED_COMMANDS = frozenset((
     "quit_application", "restart_application", "restart_api", "select_next_api", "select_previous_api",
-    "reload_preset", "load_next_preset", "load_previous_preset",
+    "reload_preset", "load_next_preset", "load_previous_preset", "pit_menu_set_refill",
 ))
 TOKEN_REQUIRED_PREFIX = "preset_"
 
